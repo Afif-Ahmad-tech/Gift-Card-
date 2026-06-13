@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Animated Love & Friendship Card Maker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="workspace" id="workspace" aria-label="Card designer">
+        <form class="panel" id="cardForm">
+          <div class="panel__top">
+            <h1>Card Studio</h1>
+            <button class="icon-button" type="button" id="randomizeBtn" title="Surprise me" aria-label="Surprise me">
+              <span aria-hidden="true">&#10022;</span>
+            </button>
+          </div>
+
+          <label>
+            Receiver name
+            <input id="toName" maxlength="34" value="My Favorite Person" />
+          </label>
+
+          <label>
+            Your name
+            <input id="fromName" maxlength="30" value="From your always-person" />
+          </label>
+
+          <label>
+            Main message
+            <textarea id="message" maxlength="220">You make ordinary days feel warm, funny, and beautifully worth remembering.</textarea>
+          </label>
+
+          <label>
+            Tiny note
+            <input id="note" maxlength="62" value="Open this whenever you need a smile." />
+          </label>
+
+          <div class="field-group">
+            <span>Card mood</span>
+            <div class="segmented" role="radiogroup" aria-label="Card mood">
+              <label><input type="radio" name="mood" value="love" checked /><span>Love</span></label>
+              <label><input type="radio" name="mood" value="friendship" /><span>Friendship</span></label>
+              <label><input type="radio" name="mood" value="soft" /><span>Soft</span></label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span>Animation</span>
+            <div class="segmented" role="radiogroup" aria-label="Animation style">
+              <label><input type="radio" name="animation" value="hearts" checked /><span>Hearts</span></label>
+              <label><input type="radio" name="animation" value="sparkles" /><span>Sparkles</span></label>
+              <label><input type="radio" name="animation" value="balloons" /><span>Balloons</span></label>
+            </div>
+          </div>
+
+          <label>
+            Accent color
+            <input id="accentColor" type="color" value="#ff5f8f" />
+          </label>
+
+          <div class="actions">
+            <button type="button" id="copyBtn">Copy share link</button>
+            <button type="button" id="shareBtn">Share</button>
+          </div>
+
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </form>
+
+        <section class="preview-wrap" aria-label="Live card preview">
+          <div class="phone">
+            <article class="card mood-love" id="card">
+              <div class="floating-layer" id="floatingLayer" aria-hidden="true"></div>
+              <div class="ribbon" id="cardNote">Open this whenever you need a smile.</div>
+              <div class="card__content">
+                <p class="kicker" id="cardKicker">for</p>
+                <h2 id="cardTo">My Favorite Person</h2>
+                <p class="message" id="cardMessage">You make ordinary days feel warm, funny, and beautifully worth remembering.</p>
+                <p class="signature" id="cardFrom">From your always-person</p>
+              </div>
+              <button class="open-card" type="button" id="openCardBtn">Open again</button>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
